@@ -1,0 +1,767 @@
+[plan-melvin-gps.html](https://github.com/user-attachments/files/28929018/plan-melvin-gps.html)
+# Plan-Melvguitar<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan d'Action — Melvin | Guitar Leveling GPS</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;600;700&family=Bebas+Neue&display=swap');
+
+  :root {
+    --bg: #06060f;
+    --panel: #0d0d1c;
+    --border: #1e1640;
+    --purple: #8b2fff;
+    --glow: #bf7fff;
+    --accent: #ff3cac;
+    --gold: #ffd700;
+    --text: #e8e0ff;
+    --muted: #5a5075;
+    --green: #39ff14;
+    --cyan: #00e5ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(139,47,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139,47,255,0.03) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 10% 10%, rgba(139,47,255,0.13) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 90% 90%, rgba(255,60,172,0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 32px 16px 60px;
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .header-badge {
+    font-family: 'Orbitron', monospace;
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: var(--accent);
+    border: 1px solid rgba(255,60,172,0.35);
+    border-radius: 20px;
+    padding: 4px 16px;
+    margin-bottom: 16px;
+    background: rgba(255,60,172,0.06);
+  }
+
+  .player-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 8vw, 72px);
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, #fff 0%, #bf7fff 60%, #ff3cac 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .header-sub {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .meta-chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .meta-chip span { color: var(--text); font-weight: 600; }
+
+  /* XP */
+  .xp-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .xp-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--accent));
+  }
+
+  .xp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .xp-label { font-family: 'Orbitron', monospace; font-size: 9px; letter-spacing: 3px; color: var(--muted); }
+  .xp-level { font-family: 'Orbitron', monospace; font-size: 12px; font-weight: 700; color: var(--gold); }
+
+  .progress-track {
+    background: rgba(255,255,255,0.05);
+    border-radius: 6px;
+    height: 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--purple), var(--accent));
+    box-shadow: 0 0 12px rgba(139,47,255,0.5);
+    transition: width 0.8s ease;
+    position: relative;
+  }
+
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: white;
+    border-radius: 3px;
+    box-shadow: 0 0 6px white;
+  }
+
+  .xp-bottom {
+    display: flex;
+    gap: 24px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .xp-stat { font-size: 12px; color: var(--muted); }
+  .xp-stat b { color: var(--glow); }
+
+  /* OBJECTIFS */
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .objectives-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 560px) { .objectives-grid { grid-template-columns: 1fr; } }
+
+  .obj-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .obj-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+  }
+
+  .obj-card.long::before { background: var(--purple); }
+  .obj-card.court::before { background: var(--accent); }
+  .obj-card.style::before { background: var(--cyan); }
+  .obj-card.appel::before { background: var(--gold); }
+
+  .obj-label {
+    font-family: 'Orbitron', monospace;
+    font-size: 8px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  .obj-card.long .obj-label { color: var(--purple); }
+  .obj-card.court .obj-label { color: var(--accent); }
+  .obj-card.style .obj-label { color: var(--cyan); }
+  .obj-card.appel .obj-label { color: var(--gold); }
+
+  .obj-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* WEEKS */
+  .weeks { display: flex; flex-direction: column; gap: 10px; }
+
+  .week-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .week-card.clickable { cursor: pointer; }
+  .week-card.clickable:hover { border-color: rgba(139,47,255,0.4); }
+  .week-card.active-week { border-color: var(--purple); box-shadow: 0 0 20px rgba(139,47,255,0.2); }
+  .week-card.done-week { border-color: rgba(57,255,20,0.3); }
+  .week-card.coming-soon { opacity: 0.4; }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+  }
+
+  .week-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    min-width: 44px;
+  }
+
+  .week-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    background: rgba(139,47,255,0.12);
+    border: 1px solid rgba(139,47,255,0.25);
+  }
+
+  .week-info { flex: 1; min-width: 0; }
+
+  .quest-tag {
+    font-family: 'Orbitron', monospace;
+    font-size: 7px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+
+  .week-title-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .week-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .week-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .status-pill {
+    font-family: 'Orbitron', monospace;
+    font-size: 7px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .pill-active { background: rgba(139,47,255,0.2); border: 1px solid var(--purple); color: var(--glow); }
+  .pill-done { background: rgba(57,255,20,0.1); border: 1px solid rgba(57,255,20,0.4); color: var(--green); }
+  .pill-soon { background: rgba(255,255,255,0.03); border: 1px solid var(--border); color: var(--muted); }
+
+  .xp-pill { font-family: 'Orbitron', monospace; font-size: 9px; color: var(--gold); }
+  .chevron { font-size: 10px; color: var(--muted); transition: transform 0.2s; margin-top: 2px; }
+  .week-card.open .chevron { transform: rotate(180deg); }
+
+  /* BODY */
+  .week-body {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  .week-body.open { display: block; animation: fadeIn 0.2s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .focus-box {
+    background: rgba(139,47,255,0.07);
+    border: 1px solid rgba(139,47,255,0.2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 14px 0 12px;
+  }
+
+  .focus-label { font-family: 'Orbitron', monospace; font-size: 8px; letter-spacing: 2px; color: var(--purple); margin-bottom: 5px; }
+  .focus-text { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.6; }
+
+  .tasks-label { font-family: 'Orbitron', monospace; font-size: 8px; letter-spacing: 2px; color: var(--muted); margin-bottom: 8px; }
+
+  .task-list { display: flex; flex-direction: column; gap: 7px; }
+
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .task-item:hover { background: rgba(139,47,255,0.07); border-color: rgba(139,47,255,0.3); }
+  .task-item.done { background: rgba(57,255,20,0.03); border-color: rgba(57,255,20,0.2); }
+
+  .task-check {
+    width: 17px; height: 17px;
+    border-radius: 4px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    transition: all 0.15s;
+  }
+
+  .task-item.done .task-check { background: var(--green); border-color: var(--green); color: #000; font-weight: 700; }
+  .task-text { font-size: 13px; color: var(--text); flex: 1; line-height: 1.4; }
+  .task-item.done .task-text { color: var(--muted); text-decoration: line-through; }
+  .task-time { font-size: 10px; color: var(--muted); font-family: 'Orbitron', monospace; white-space: nowrap; }
+
+  .coach-note {
+    background: rgba(255,215,0,0.05);
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .coach-note-label { font-family: 'Orbitron', monospace; font-size: 8px; letter-spacing: 2px; color: var(--gold); margin-bottom: 6px; font-style: normal; }
+
+  .notes-area {
+    margin-top: 12px;
+    width: 100%;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    resize: vertical;
+    min-height: 70px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .notes-area:focus { border-color: rgba(139,47,255,0.4); }
+  .notes-area::placeholder { color: var(--muted); }
+
+  .validate-btn {
+    margin-top: 12px;
+    width: 100%;
+    padding: 11px;
+    background: linear-gradient(135deg, var(--purple), #6a0fd4);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 700;
+  }
+
+  .validate-btn:hover { box-shadow: 0 0 20px rgba(139,47,255,0.5); transform: translateY(-1px); }
+  .validate-btn.done-btn { background: rgba(57,255,20,0.1); color: var(--green); border: 1px solid rgba(57,255,20,0.3); cursor: default; transform: none; box-shadow: none; }
+
+  .reopen-btn {
+    margin-top: 8px;
+    width: 100%;
+    padding: 8px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-family: 'Orbitron', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    cursor: pointer;
+  }
+  .reopen-btn:hover { color: var(--text); border-color: var(--purple); }
+
+  .add-step-card {
+    background: rgba(255,255,255,0.015);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 2px;
+  }
+
+  .footer { text-align: center; margin-top: 40px; font-size: 11px; color: var(--muted); font-family: 'Orbitron', monospace; letter-spacing: 2px; }
+  .footer b { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-badge">⚡ GUITAR LEVELING GPS — MON PLAN PERSO</div>
+    <div class="player-name">Melvin</div>
+    <div class="header-sub">JOUEUR · AVANCÉ FINGERSTYLE · CAP FLAMENCO</div>
+    <div class="header-meta">
+      <div class="meta-chip">📅 Début : <span>Juin 2026</span></div>
+      <div class="meta-chip">🎸 Niveau : <span>Avancé Fingerstyle · Rumba maîtrisée</span></div>
+      <div class="meta-chip">⏱️ Pratique : <span>~1h/jour</span></div>
+    </div>
+  </div>
+
+  <div class="xp-card">
+    <div class="xp-top">
+      <span class="xp-label">PROGRESSION GLOBALE</span>
+      <span class="xp-level" id="levelText">⚡ Niveau 1 — En route</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="globalBar" style="width:0%"></div>
+    </div>
+    <div class="xp-bottom">
+      <div class="xp-stat">Étapes validées : <b id="questCount">0</b> / <b id="questTotal">0</b></div>
+      <div class="xp-stat">XP : <b id="xpCount">0</b></div>
+    </div>
+  </div>
+
+  <div class="section-title">OBJECTIFS</div>
+  <div class="objectives-grid">
+    <div class="obj-card long">
+      <div class="obj-label">🎯 OBJECTIF LONG TERME</div>
+      <div class="obj-text">Devenir un monstre de Bulerías & Soleá (falsetas variées, vitesse, feeling) + jouer Flamenco de Chick Corea</div>
+    </div>
+    <div class="obj-card court">
+      <div class="obj-label">⚡ OBJECTIF COURT TERME</div>
+      <div class="obj-text">Finir le solo d'Entre Dos Aguas, muscler l'alzapúa et le picado, gagner en vitesse d'impro</div>
+    </div>
+    <div class="obj-card style">
+      <div class="obj-label">🎸 STYLE VISÉ</div>
+      <div class="obj-text">Flamenco avancé (Bulerías, Soleá) sur base Fingerstyle / Rumba solide</div>
+    </div>
+    <div class="obj-card appel">
+      <div class="obj-label">🧭 FOCUS ACTUEL</div>
+      <div class="obj-text">Bulerías & Soleá — alzapúa et picado au centre du travail</div>
+    </div>
+  </div>
+
+  <div class="section-title">PROGRAMME CONTINU — ÉTAPES</div>
+  <div class="weeks" id="weeksContainer"></div>
+
+  <div class="add-step-card">+ NOUVELLE ÉTAPE — à ajouter dans WEEKS_DATA quand t'es prêt pour la suite</div>
+
+  <div class="footer">Créé par <b>Melv_Guitar</b> · Plan perso GPS · 2026</div>
+
+</div>
+
+<script>
+const WEEKS_DATA = [
+  {
+    icon: "🎯",
+    quest: "ÉTAPE 1",
+    title: "Finir le solo d'Entre Dos Aguas",
+    focus: "Objectif : boucler le solo d'Entre Dos Aguas (Paco de Lucía) du début à la fin. Travaille section par section au métronome, en commençant lent (60-70% de la vitesse cible) puis en augmentant par paliers de 5-10 BPM une fois la section propre. Repère les passages en picado et en arpèges qui posent encore problème et isole-les en boucle.",
+    tasks: [
+      { text: "Découper le solo en 3-4 sections et identifier celles qui bloquent encore", time: "~10 min" },
+      { text: "Travail en boucle de la section la plus difficile à 60-70% tempo", time: "~20 min" },
+      { text: "Enchaînement complet du solo à tempo réduit, sans s'arrêter même en cas d'erreur", time: "~15 min" },
+      { text: "Tentative à tempo cible (ou proche) en fin de session", time: "~10 min" },
+    ],
+    coachNote: "L'objectif ici n'est pas la perfection tout de suite, c'est la continuité. Mieux vaut jouer tout le solo lentement sans s'arrêter que de jouer parfaitement 2 mesures en boucle. Le cerveau apprend la structure complète, la vitesse viendra après.",
+    active: true
+  },
+  {
+    icon: "👍",
+    quest: "ÉTAPE 2",
+    title: "Alzapúa — fondations pour la Bulerías",
+    focus: "L'alzapúa est la technique signature pour les basses et les accents rythmiques en Bulerías. Cette étape se concentre sur la mécanique du pouce (mouvement aller-retour) et son placement sur le compás de Bulerías (12 temps, accents sur 12-3-6-8-10 ou variantes). Commence sur cordes ouvertes / accords simples avant d'intégrer une falseta.",
+    tasks: [
+      { text: "Alzapúa sur corde de Mi grave seule — mouvement pouce aller-retour, relâché", time: "~10 min" },
+      { text: "Alzapúa sur un accord simple (Mi ou La par exemple), en suivant le compás 12 temps", time: "~15 min" },
+      { text: "Intégrer l'alzapúa sur une falseta de Bulerías courte (4-8 mesures)", time: "~20 min" },
+      { text: "Travail du compás seul (taper/compter les 12 temps) sans guitare pour intérioriser les accents", time: "~5 min" },
+    ],
+    coachNote: "Le piège classique avec l'alzapúa c'est de crisper le pouce. Le mouvement doit venir du poignet, pas de la force du doigt. Si tu sens une tension après 2 minutes, ralentis et détends. Le compás avant tout : sans lui, l'alzapúa la plus propre du monde sonnera hors style.",
+    active: true
+  },
+  {
+    icon: "🔥",
+    quest: "ÉTAPE 3",
+    title: "Picado — vitesse et endurance",
+    focus: "Travail ciblé du picado (alternance i-m) sur gammes phrygiennes (mode caractéristique du flamenco, ex: Mi phrygien). Objectif : gagner en vitesse propre et en endurance pour pouvoir improviser des falsetas de Soleá/Bulerías sans perdre en précision sur la durée.",
+    tasks: [
+      { text: "Gamme phrygienne en picado, position fixe, métronome lent (60-70 BPM en doubles croches)", time: "~10 min" },
+      { text: "Augmenter le tempo par paliers de 5 BPM tant que le son reste propre", time: "~15 min" },
+      { text: "Picado sur une falseta type Soleá (motif répétitif court) — focus régularité plus que vitesse", time: "~15 min" },
+      { text: "Session d'endurance : jouer la gamme en picado en continu pendant 2-3 min sans s'arrêter", time: "~5 min" },
+    ],
+    coachNote: "La vitesse vient de la relaxation, pas de l'effort. Si tu pousses le tempo et que ça devient crispé ou inégal, redescends de 5 BPM et stabilise avant de remonter. Mieux vaut 80 BPM impeccable que 100 BPM bancal — le 100 viendra naturellement après.",
+    active: true
+  },
+  {
+    icon: "❓",
+    quest: "ÉTAPE 4",
+    title: "À définir — Soleá : compás et falsetas",
+    focus: "Étape à préparer : approfondissement du compás de Soleá (cycle de 12 temps, accents typiques) et apprentissage/composition de falsetas. À ajuster selon ta progression sur les étapes 1-3.",
+    tasks: [],
+    coachNote: "",
+    active: false
+  },
+  {
+    icon: "❓",
+    quest: "ÉTAPE 5",
+    title: "À définir — Vers Flamenco (Chick Corea)",
+    focus: "Étape à préparer : une fois les bases Bulerías/Soleá et le picado/alzapúa solides, attaquer des extraits de Flamenco de Chick Corea — probablement par sections, en isolant les passages techniques.",
+    tasks: [],
+    coachNote: "",
+    active: false
+  },
+];
+
+const LEVELS = [
+  { min: 0, name: "En route" },
+  { min: 2, name: "En progression" },
+  { min: 3, name: "Avancé" },
+  { min: 4, name: "Quasi-monstre Bulerías/Soleá" },
+  { min: 5, name: "⚡ Monstre Bulerías/Soleá ⚡" },
+];
+
+let state = (() => {
+  try { return JSON.parse(localStorage.getItem('melvin_gps')) || { completed: new Array(WEEKS_DATA.length).fill(false), tasks: {}, notes: {} }; }
+  catch { return { completed: new Array(WEEKS_DATA.length).fill(false), tasks: {}, notes: {} }; }
+})();
+
+// Pad state arrays in case WEEKS_DATA grows over time
+while (state.completed.length < WEEKS_DATA.length) state.completed.push(false);
+
+function save() { localStorage.setItem('melvin_gps', JSON.stringify(state)); }
+
+function getLevel(done) {
+  let l = LEVELS[0];
+  for (const x of LEVELS) { if (done >= x.min) l = x; }
+  return l.name;
+}
+
+function updateXP() {
+  const activeCount = WEEKS_DATA.filter(w => w.active).length;
+  const done = state.completed.filter(Boolean).length;
+  const pct = activeCount > 0 ? (done / activeCount) * 100 : 0;
+  document.getElementById('globalBar').style.width = pct + '%';
+  document.getElementById('questCount').textContent = done;
+  document.getElementById('questTotal').textContent = activeCount;
+  document.getElementById('xpCount').textContent = done * 100;
+  document.getElementById('levelText').textContent = `⚡ Niveau ${done + 1} — ${getLevel(done)}`;
+}
+
+function toggleTask(wi, ti) {
+  const k = `${wi}-${ti}`;
+  state.tasks[k] = !state.tasks[k];
+  save(); render(); updateXP();
+}
+
+function completeWeek(wi) {
+  state.completed[wi] = true;
+  save(); render(); updateXP();
+}
+
+function reopenWeek(wi) {
+  state.completed[wi] = false;
+  save(); render(); updateXP();
+}
+
+function saveNote(wi) {
+  const ta = document.getElementById(`note-${wi}`);
+  if (ta) { state.notes[wi] = ta.value; save(); }
+}
+
+function toggleWeek(wi) {
+  const body = document.getElementById(`body-${wi}`);
+  const card = document.getElementById(`card-${wi}`);
+  if (!body) return;
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.week-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.week-card').forEach(c => c.classList.remove('open'));
+  if (!isOpen) { body.classList.add('open'); card.classList.add('open'); }
+}
+
+function render() {
+  const container = document.getElementById('weeksContainer');
+  container.innerHTML = WEEKS_DATA.map((w, i) => {
+    const done = state.completed[i];
+    const isActive = w.active;
+    const isFuture = !isActive && !done;
+
+    if (isFuture) {
+      return `
+        <div class="week-card coming-soon" id="card-${i}">
+          <div class="week-header">
+            <span class="week-num">${w.quest.replace('ÉTAPE ', 'É.')}</span>
+            <div class="week-icon">❓</div>
+            <div class="week-info">
+              <div class="quest-tag">${w.quest}</div>
+              <div class="week-title-text" style="color:var(--muted)">${w.title}</div>
+            </div>
+            <div class="week-right">
+              <span class="status-pill pill-soon">⏳ À VENIR</span>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    const taskDone = w.tasks.filter((_, ti) => state.tasks[`${i}-${ti}`]).length;
+    const taskTotal = w.tasks.length;
+    const pct = taskTotal > 0 ? Math.round((taskDone / taskTotal) * 100) : 0;
+    const cardClass = done ? 'done-week clickable' : 'active-week clickable';
+    const pillClass = done ? 'pill-done' : 'pill-active';
+    const pillText = done ? '✓ VALIDÉE' : '▶ EN COURS';
+
+    const tasksHTML = w.tasks.map((t, ti) => {
+      const isDone = !!state.tasks[`${i}-${ti}`];
+      return `
+        <div class="task-item ${isDone ? 'done' : ''}" onclick="${!done ? `toggleTask(${i},${ti})` : ''}">
+          <div class="task-check">${isDone ? '✓' : ''}</div>
+          <span class="task-text">${t.text}</span>
+          <span class="task-time">${t.time}</span>
+        </div>`;
+    }).join('');
+
+    const coachHTML = w.coachNote ? `
+      <div class="coach-note">
+        <div class="coach-note-label">💬 RAPPEL</div>
+        ${w.coachNote}
+      </div>` : '';
+
+    const noteVal = state.notes[i] || '';
+
+    return `
+      <div class="week-card ${cardClass}" id="card-${i}" onclick="toggleWeek(${i})">
+        <div class="week-header">
+          <span class="week-num">${w.quest.replace('ÉTAPE ', 'É.')}</span>
+          <div class="week-icon">${done ? '✅' : w.icon}</div>
+          <div class="week-info">
+            <div class="quest-tag">${w.quest}</div>
+            <div class="week-title-text">${w.title}</div>
+            ${!done && taskTotal > 0 ? `<div class="week-sub">${taskDone}/${taskTotal} tâches · ${pct}%</div>` : ''}
+          </div>
+          <div class="week-right">
+            <span class="status-pill ${pillClass}">${pillText}</span>
+            <span class="xp-pill">+100 XP</span>
+            <span class="chevron">▼</span>
+          </div>
+        </div>
+        <div class="week-body" id="body-${i}">
+          <div class="focus-box">
+            <div class="focus-label">🎯 CE QU'ON TRAVAILLE</div>
+            <div class="focus-text">${w.focus}</div>
+          </div>
+          ${taskTotal > 0 ? `<div class="tasks-label">AU PROGRAMME</div><div class="task-list">${tasksHTML}</div>` : ''}
+          ${coachHTML}
+          <textarea class="notes-area" id="note-${i}" placeholder="Tes notes perso (sensations, tempo atteint, points à retravailler...)" onblur="saveNote(${i})">${noteVal}</textarea>
+          ${!done
+            ? `<button class="validate-btn" onclick="event.stopPropagation();completeWeek(${i})">⚡ VALIDER CETTE ÉTAPE +100 XP</button>`
+            : `<button class="validate-btn done-btn" disabled>✓ ÉTAPE VALIDÉE</button>
+               <button class="reopen-btn" onclick="event.stopPropagation();reopenWeek(${i})">↺ REPRENDRE CETTE ÉTAPE</button>`}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+render();
+updateXP();
+setTimeout(() => toggleWeek(0), 80);
+</script>
+</body>
+</html>
